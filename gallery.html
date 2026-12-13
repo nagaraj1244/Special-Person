@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Special Person 💗</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe4ec, #fff0f5, #ffd6e5);
+            text-align: center;
+        }
+
+        header {
+            padding: 45px 15px;
+        }
+
+        h1 {
+            color: #c45c83;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            color: #a85d7a;
+            font-size: 18px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .gallery-card {
+            background: white;
+            padding: 15px;
+            border-radius: 18px;
+            box-shadow: 0 5px 18px #e8a5bb;
+            transition: 0.4s;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-10px) scale(1.04);
+            box-shadow: 0 10px 25px #dc8ba8;
+        }
+
+        .heart-frame {
+            width: 100%;
+            aspect-ratio: 1;
+            overflow: hidden;
+            clip-path: polygon(
+                50% 95%,
+                10% 60%,
+                0% 40%,
+                0% 25%,
+                10% 10%,
+                25% 5%,
+                40% 10%,
+                50% 25%,
+                60% 10%,
+                75% 5%,
+                90% 10%,
+                100% 25%,
+                100% 40%,
+                90% 60%
+            );
+        }
+
+        .heart-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .gallery-card h3 {
+            color: #c45c83;
+            margin-top: 15px;
+            font-size: 19px;
+        }
+
+        .gallery-card p {
+            color: #a85d7a;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin: 30px;
+            padding: 13px 30px;
+            background: #e98cac;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #c45c83;
+            transform: scale(1.05);
+        }
+
+        .viewer {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(40, 10, 25, 0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .viewer img {
+            max-width: 90%;
+            max-height: 85vh;
+            border: 6px solid white;
+            border-radius: 15px;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        @media(max-width: 700px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .gallery {
+                grid-template-columns: 1fr;
+                max-width: 300px;
+            }
+        }
+ #loader {
+    position: fixed;
+    inset: 0;
+    background: #ffe4ec;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s;
+ }
+
+.loader-heart {
+    font-size: 60px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.4);
+    }
+}
+
+#loader h2 {
+    color: #c45c83;
+    margin-top: 20px;
+}
+
+img {
+    max-width: 100%;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 15px 0;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    button {
+        font-size: 15px;
+    }
+}
+
+.cursor-heart,
+.click-sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99998;
+}
+
+.cursor-heart {
+    font-size: 20px;
+    animation: heartDisappear 1s ease-out forwards;
+}
+
+@keyframes heartDisappear {
+    to {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.3);
+    }
+}
+
+.click-sparkle {
+    font-size: 22px;
+    animation: sparkleEffect 0.8s ease-out forwards;
+}
+
+@keyframes sparkleEffect {
+    to {
+        opacity: 0;
+        transform: translateY(-40px) scale(1.5);
+    }
+}
+
+
+/* Romantic Theme Toggle Button */
+
+#themeToggle {
+    position: fixed;
+    top: 75px;
+    right: 20px;
+    z-index: 99999;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 30px;
+    background: #c45c83;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px #e6a4bb;
+}
+
+/* Night Theme */
+
+body[data-theme="night"] {
+    background: linear-gradient(135deg, #24152f, #44213e, #301b38) !important;
+    color: #ffe4ec !important;
+    transition: background 0.5s, color 0.5s;
+}
+
+body[data-theme="night"] h1,
+body[data-theme="night"] h2,
+body[data-theme="night"] h3,
+body[data-theme="night"] p,
+body[data-theme="night"] footer {
+    color: #ffc1dc !important;
+}
+
+body[data-theme="night"] .photo,
+body[data-theme="night"] #message,
+body[data-theme="night"] .love-letter,
+body[data-theme="night"] .birthday-message {
+    background: #442c4b !important;
+    color: #ffe4ec !important;
+}
+
+body[data-theme="night"] button,
+body[data-theme="night"] .page-button {
+    background: linear-gradient(135deg, #a64d83, #713b78);
+    color: white;
+}
+
+body[data-theme="night"] #themeToggle {
+    background: #ffe4ec;
+    color: #713b78;
+}
+    
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Our Beautiful Memories 💗</h1>
+        <p>Every picture tells a beautiful story ❤️</p>
+    </header>
+
+    <div class="gallery">
+
+        <div class="gallery-card">
+            <div class="heart-frame">
+                <img src="images/photo1.jpg"
+                     onclick="openImage(this.src)">
+            </div>
+            <h3>Our First Memory ❤️</h3>
+            <p>A beautiful beginning.</p>
+        </div>
+
+        <div class="gallery-card">
+            <div class="heart-frame">
+                <img src="images/photo2.jpg"
+                     onclick="openImage(this.src)">
+            </div>
+            <h3>Special Moments 💕</h3>
+            <p>Memories to keep forever.</p>
+        </div>
+
+        <div class="gallery-card">
+            <div class="heart-frame">
+                <img src="images/photo3.jpg"
+                     onclick="openImage(this.src)">
+            </div>
+            <h3>My Happiness 🌸</h3>
+            <p>Your smile makes my day.</p>
+        </div>
+
+        <div class="gallery-card">
+            <div class="heart-frame">
+                <img src="images/photo4.jpg"
+                     onclick="openImage(this.src)">
+            </div>
+            <h3>Forever Together 💗</h3>
+            <p>Our story never ends.</p>
+        </div>
+
+        <div class="gallery-card">
+            <div class="heart-frame">
+                <img src="images/photo5.jpg"
+                     onclick="openImage(this.src)">
+            </div>
+            <h3>Sweet Memories 🌹</h3>
+            <p>Every moment is precious.</p>
+        </div>
+
+        <div class="gallery-card">
+            <div class="heart-frame">
+                <img src="images/photo6.jpg"
+                     onclick="openImage(this.src)">
+            </div>
+            <h3>Always You ❤️</h3>
+            <p>You are my favourite person.</p>
+        </div>
+
+    </div>
+
+    <a href="home.html" class="back-btn">
+        ← Back to Home 💗
+    </a>
+
+    <div class="viewer" id="viewer" onclick="closeImage()">
+        <span class="close">&times;</span>
+        <img id="largeImage" src="" alt="Memory">
+    </div>
+
+<!--  Loader  -->
+    <div id="loader">
+    <div class="loader-heart">❤️</div>
+    <h2>Loading Love...</h2>
+</div>
+
+    <script>
+
+        function openImage(src) {
+            document.getElementById("viewer").style.display = "flex";
+            document.getElementById("largeImage").src = src;
+        }
+
+        function closeImage() {
+            document.getElementById("viewer").style.display = "none";
+        }
+
+        window.addEventListener("load", function() {
+    let loader = document.getElementById("loader");
+
+    setTimeout(function() {
+        loader.style.opacity = "0";
+
+        setTimeout(function() {
+            loader.style.display = "none";
+        }, 800);
+
+    }, 1000);
+        });
+
+
+// Hearts Following Mouse Cursor
+
+document.addEventListener("mousemove", function(event) {
+    if (Math.random() > 0.3) return;
+
+    let heart = document.createElement("div");
+    heart.className = "cursor-heart";
+    heart.innerHTML = "💗";
+    heart.style.left = event.clientX + "px";
+    heart.style.top = event.clientY + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1000);
+});
+
+// Sparkles on Click
+
+document.addEventListener("click", function(event) {
+    let sparkle = document.createElement("div");
+    sparkle.className = "click-sparkle";
+    sparkle.innerHTML = "✨";
+    sparkle.style.left = event.clientX + "px";
+    sparkle.style.top = event.clientY + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 800);
+});
+
+// Romantic Day and Night Theme
+
+let savedTheme = localStorage.getItem("romanticTheme") || "day";
+
+function applyTheme(theme) {
+    document.body.setAttribute("data-theme", theme);
+
+    let button = document.getElementById("themeToggle");
+
+    if (button) {
+        button.innerHTML = theme === "day"
+            ? "🌙 Night Mode"
+            : "☀️ Day Mode";
+    }
+
+    localStorage.setItem("romanticTheme", theme);
+}
+
+// Create Theme Button
+
+let themeButton = document.createElement("button");
+
+themeButton.id = "themeToggle";
+
+themeButton.onclick = function() {
+    savedTheme = savedTheme === "day" ? "night" : "day";
+    applyTheme(savedTheme);
+};
+
+document.addEventListener("DOMContentLoaded", function() {
+    document.body.appendChild(themeButton);
+    applyTheme(savedTheme);
+});
+    </script>
+
+</body>
+</html>

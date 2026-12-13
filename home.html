@@ -1,0 +1,883 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Person 💗</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Georgia, serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe4ec, #fff0f5, #ffd6e5);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 65px 15px 35px;
+}
+
+h1 {
+    color: #c45c83;
+    font-size: 45px;
+    margin-bottom: 18px;
+    animation: glow 2s infinite alternate;
+}
+
+.subtitle {
+    color: #a85d7a;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px #f5a5c0;
+    }
+    to {
+        text-shadow: 0 0 20px #e65c91;
+    }
+}
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 35px 15px;
+}
+
+.photo {
+    width: 230px;
+    height: 220px;
+    background: white;
+    padding: 10px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #e6a4bb;
+    transition: 0.4s;
+}
+
+.photo:hover {
+    transform: translateY(-12px) scale(1.05) rotate(2deg);
+    box-shadow: 0 12px 30px #d8789d;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.surprise {
+    padding: 40px 15px;
+}
+
+h2 {
+    color: #c45c83;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+button,
+.page-button {
+    display: inline-block;
+    padding: 14px 28px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #e98cac, #cf668b);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 5px 15px #e6a4bb;
+    transition: 0.4s;
+}
+
+button:hover,
+.page-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 25px #d8789d;
+    background: #c94f7d;
+}
+
+#message {
+    display: none;
+    margin: 30px auto;
+    padding: 30px;
+    max-width: 520px;
+    color: #b44e76;
+    font-size: 21px;
+    line-height: 1.8;
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    box-shadow: 0 5px 25px #e6a4bb;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pages {
+    padding: 25px 15px 45px;
+}
+
+footer {
+    padding: 25px;
+    color: #b45e7d;
+    font-size: 17px;
+}
+
+/* Music Button */
+
+#musicButton {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    z-index: 1000;
+    font-size: 14px;
+}
+
+/* Floating Hearts */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ed8eae;
+    font-size: 25px;
+    animation: float 7s linear forwards;
+    pointer-events: none;
+    z-index: -1;
+    text-shadow: 0 0 10px #ff80ab;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Falling Petals */
+
+.petal {
+    position: fixed;
+    top: -30px;
+    font-size: 25px;
+    pointer-events: none;
+    z-index: 10;
+    animation: falling linear forwards;
+}
+
+@keyframes falling {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+
+/* Premium Loading Screen */
+
+#loader {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ffb6c1, #ffe4ec, #f8bbd0);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.loader-heart {
+    font-size: 85px;
+    animation: heartbeat 1s infinite;
+    filter: drop-shadow(0 5px 15px #e65c91);
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.2);
+    }
+    50% {
+        transform: scale(1);
+    }
+    75% {
+        transform: scale(1.25);
+    }
+}
+
+#loader h2 {
+    color: #c45c83;
+    margin-top: 25px;
+    font-size: 25px;
+}
+
+.loader-text {
+    color: #a85d7a;
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+.loader-bar {
+    width: 180px;
+    height: 7px;
+    background: white;
+    border-radius: 20px;
+    margin-top: 25px;
+    overflow: hidden;
+}
+
+.loader-progress {
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(90deg, #e98cac, #c45c83);
+    border-radius: 20px;
+    animation: loading 1.5s infinite ease-in-out;
+}
+
+@keyframes loading {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(250%);
+    }
+}
+
+/* Mobile Responsive */
+
+@media(max-width: 600px) {
+    header {
+        padding-top: 85px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+    .photo {
+        width: 85%;
+        max-width: 300px;
+        height: 230px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    button,
+    .page-button {
+        font-size: 14px;
+        padding: 12px 20px;
+    }
+
+    #message {
+        font-size: 17px;
+    }
+
+    #musicButton {
+        top: 10px;
+        right: 10px;
+    }
+}
+
+/* Romantic Welcome Screen */
+
+#welcomeScreen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ffb6c1, #ffe4ec, #e8a0bf);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    transition: opacity 1s, visibility 1s;
+}
+
+.welcome-content {
+    max-width: 550px;
+    padding: 30px;
+    text-align: center;
+    animation: welcomeAppear 1.5s ease;
+}
+
+.welcome-heart {
+    font-size: 90px;
+    animation: heartbeat 8s infinite;
+}
+
+.welcome-content h1 {
+    font-size: 38px;
+    color: #c45c83;
+    margin: 25px 0;
+}
+
+.welcome-content p {
+    color: #a85d7a;
+    font-size: 19px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+@keyframes welcomeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#welcomeScreen.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+@media(max-width: 600px) {
+    .welcome-content h1 {
+        font-size: 28px;
+    }
+
+    .welcome-content p {
+        font-size: 16px;
+    }
+}
+
+/* Floating Butterflies */
+
+.butterfly {
+    position: fixed;
+    bottom: -50px;
+    font-size: 30px;
+    pointer-events: none;
+    z-index: 5;
+    animation: butterflyFloat 10s linear forwards;
+}
+
+@keyframes butterflyFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-50vh) translateX(40px) rotate(20deg);
+    }
+    100% {
+        transform: translateY(-110vh) translateX(-30px) rotate(-20deg);
+        opacity: 0;
+    }
+}
+
+/* Glowing Stars */
+
+.star {
+    position: fixed;
+    color: white;
+    font-size: 18px;
+    pointer-events: none;
+    z-index: 2;
+    animation: starGlow 2s infinite alternate;
+}
+
+@keyframes starGlow {
+    from {
+        opacity: 0.3;
+        transform: scale(0.7);
+        text-shadow: 0 0 3px white;
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.4);
+        text-shadow: 0 0 15px #ff69b4;
+    }
+}
+
+/* Romantic Cursor Effects */
+
+.cursor-heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 20px;
+    z-index: 99998;
+    animation: heartDisappear 1s ease-out forwards;
+}
+
+@keyframes heartDisappear {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.3);
+    }
+}
+
+/* Click Sparkles */
+
+.click-sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99998;
+    font-size: 22px;
+    animation: sparkleEffect 0.8s ease-out forwards;
+}
+
+@keyframes sparkleEffect {
+    0% {
+        opacity: 1;
+        transform: scale(0.5) translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.5) translateY(-40px);
+    }
+}
+
+
+/* Romantic Theme Toggle Button */
+
+#themeToggle {
+    position: fixed;
+    top: 75px;
+    right: 20px;
+    z-index: 99999;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 30px;
+    background: #c45c83;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px #e6a4bb;
+}
+
+/* Night Theme */
+
+body[data-theme="night"] {
+    background: linear-gradient(135deg, #24152f, #44213e, #301b38) !important;
+    color: #ffe4ec !important;
+    transition: background 0.5s, color 0.5s;
+}
+
+body[data-theme="night"] h1,
+body[data-theme="night"] h2,
+body[data-theme="night"] h3,
+body[data-theme="night"] p,
+body[data-theme="night"] footer {
+    color: #ffc1dc !important;
+}
+
+body[data-theme="night"] .photo,
+body[data-theme="night"] #message,
+body[data-theme="night"] .love-letter,
+body[data-theme="night"] .birthday-message {
+    background: #442c4b !important;
+    color: #ffe4ec !important;
+}
+
+body[data-theme="night"] button,
+body[data-theme="night"] .page-button {
+    background: linear-gradient(135deg, #a64d83, #713b78);
+    color: white;
+}
+
+body[data-theme="night"] #themeToggle {
+    background: #ffe4ec;
+    color: #713b78;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Premium Loading Screen -->
+
+<div id="loader">
+
+    <div class="loader-heart">💗</div>
+
+    <h2>Loading ...</h2>
+
+    <p class="loader-text">
+        Preparing Your Special World... 🌸
+    </p>
+
+    <div class="loader-bar">
+        <div class="loader-progress"></div>
+    </div>
+
+</div>
+
+<!-- Romantic Welcome Screen -->
+
+<div id="welcomeScreen">
+
+    <div class="welcome-content">
+
+        <div class="welcome-heart">❤️</div>
+
+        <h1>Welcome Veda 💗</h1>
+
+        <p>
+            A little world created with,
+            just for someone very special.
+        </p>
+
+        <button onclick="enterWebsite()">
+            Enter Our World 💕
+        </button>
+
+    </div>
+
+</div>
+
+<!-- Music -->
+
+<audio id="backgroundMusic" loop>
+    <source src="music/romentic.mp3.mpeg" type="audio/mpeg">
+</audio>
+
+<button id="musicButton" onclick="toggleMusic()">
+    🎵 Play Music
+</button>
+
+<!-- Header -->
+
+<header>
+    <h1>Welcome to Cuties World 💗</h1>
+
+    <p class="subtitle">
+        Every story is beautiful,
+        but ours is my favourite ❤️
+    </p>
+</header>
+
+<!-- Memories Gallery -->
+
+<div class="gallery">
+
+    <div class="photo">
+        <img src="images/ey.jpeg" alt="Our Memory 1">
+    </div>
+
+    <div class="photo">
+        <img src="images/photo2.jpg" alt="Our Memory 2">
+    </div>
+
+    <div class="photo">
+        <img src="images/photo3.jpg" alt="Our Memory 3">
+    </div>
+
+</div>
+
+<!-- Surprise Section -->
+
+<div class="surprise">
+
+    <h2>A Little Surprise For You 💕</h2>
+
+    <button onclick="showSurprise()">
+        Open Your Surprise 🎁
+    </button>
+
+    <div id="message">
+        Dear Veda
+        <br><br>
+        You are my favourite person. ❤️
+        <br>
+        Thank you for being part of my life.
+        <br>
+        You make every moment special. 💗
+        <br>
+        Forever and Always! 🌸
+    </div>
+
+</div>
+
+<!-- Other Pages -->
+
+<div class="pages">
+
+    <h2>Explore Our Beautiful Memories 💖</h2>
+
+    <a href="birthday.html" class="page-button">
+         Wishes
+    </a>
+
+    <a href="gallery.html" class="page-button">
+        📸 Memories
+    </a>
+
+    <a href="letter.html" class="page-button">
+        💌 Love Letter
+    </a>
+
+    <a href="final-surprise.html" class="page-button">
+        🎁 Final Surprise
+    </a>
+
+</div>
+
+<footer>
+    Made with Love ❤️ Just For You
+    <br><br>
+    Forever & Always 💗
+</footer>
+
+<script>
+
+// Surprise Message
+
+function showSurprise() {
+    document.getElementById("message").style.display = "block";
+}
+
+// Floating Hearts
+
+function createHeart() {
+    let heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+setInterval(createHeart, 500);
+
+// Background Music
+
+let music = document.getElementById("backgroundMusic");
+
+function toggleMusic() {
+    let button = document.getElementById("musicButton");
+
+    if (music.paused) {
+        music.play().then(() => {
+            button.innerHTML = "⏸ Pause Music";
+        }).catch(() => {
+            button.innerHTML = "🎵 Play Music";
+            alert("Please check your music file.");
+        });
+    } else {
+        music.pause();
+        button.innerHTML = "🎵 Play Music";
+    }
+}
+
+// Falling Rose Petals
+
+function createPetal() {
+    let petal = document.createElement("div");
+
+    petal.className = "petal";
+
+    petal.innerHTML = ["🌹", "🌸", "💗", "💕"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    petal.style.left = Math.random() * 100 + "vw";
+
+    petal.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => {
+        petal.remove();
+    }, 9000);
+}
+
+setInterval(createPetal, 700);
+
+// Premium Loading Animation
+
+window.addEventListener("load", function() {
+
+    let loader = document.getElementById("loader");
+
+    setTimeout(function() {
+
+        loader.style.opacity = "0";
+        loader.style.visibility = "hidden";
+
+        setTimeout(function() {
+            loader.style.display = "none";
+        }, 800);
+
+    }, 2000);
+
+});
+
+// Enter Website
+
+function enterWebsite() {
+    document.getElementById("welcomeScreen").classList.add("hide");
+}
+
+
+// Floating Butterflies
+
+function createButterfly() {
+    let butterfly = document.createElement("div");
+
+    butterfly.className = "butterfly";
+    butterfly.innerHTML = "🦋";
+
+    butterfly.style.left = Math.random() * 100 + "vw";
+    butterfly.style.animationDuration = (7 + Math.random() * 5) + "s";
+
+    document.body.appendChild(butterfly);
+
+    setTimeout(() => {
+        butterfly.remove();
+    }, 12000);
+}
+
+setInterval(createButterfly, 2500);
+
+
+// Glowing Stars
+
+function createStar() {
+    let star = document.createElement("div");
+
+    star.className = "star";
+    star.innerHTML = "✦";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.animationDelay = Math.random() * 2 + "s";
+
+    document.body.appendChild(star);
+
+    setTimeout(() => {
+        star.remove();
+    }, 5000);
+}
+
+setInterval(createStar, 800);
+
+// Hearts Following Mouse Cursor
+
+document.addEventListener("mousemove", function(event) {
+
+    if (Math.random() > 0.3) return;
+
+    let heart = document.createElement("div");
+
+    heart.className = "cursor-heart";
+    heart.innerHTML = "💗";
+
+    heart.style.left = event.clientX + "px";
+    heart.style.top = event.clientY + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 1000);
+
+});
+
+
+// Sparkles on Click
+
+document.addEventListener("click", function(event) {
+
+    let sparkle = document.createElement("div");
+
+    sparkle.className = "click-sparkle";
+    sparkle.innerHTML = "✨";
+
+    sparkle.style.left = event.clientX + "px";
+    sparkle.style.top = event.clientY + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => {
+        sparkle.remove();
+    }, 800);
+
+});
+
+// Romantic Day and Night Theme
+
+let savedTheme = localStorage.getItem("romanticTheme") || "day";
+
+function applyTheme(theme) {
+    document.body.setAttribute("data-theme", theme);
+
+    let button = document.getElementById("themeToggle");
+
+    if (button) {
+        button.innerHTML = theme === "day"
+            ? "🌙 Night Mode"
+            : "☀️ Day Mode";
+    }
+
+    localStorage.setItem("romanticTheme", theme);
+}
+
+// Create Theme Button
+
+let themeButton = document.createElement("button");
+
+themeButton.id = "themeToggle";
+
+themeButton.onclick = function() {
+    savedTheme = savedTheme === "day" ? "night" : "day";
+    applyTheme(savedTheme);
+};
+
+document.addEventListener("DOMContentLoaded", function() {
+    document.body.appendChild(themeButton);
+    applyTheme(savedTheme);
+});
+
+</script>
+
+</body>
+</html>

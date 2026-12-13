@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Person ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Georgia, serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #8e44ad);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    color: white;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.gift {
+    font-size: 110px;
+    cursor: pointer;
+    transition: transform 0.5s;
+    display: inline-block;
+    animation: glow 1.5s infinite alternate;
+}
+
+.gift:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+
+@keyframes glow {
+    from {
+        filter: drop-shadow(0 0 5px white);
+    }
+    to {
+        filter: drop-shadow(0 0 25px #fff);
+    }
+}
+
+#message {
+    display: none;
+    background: white;
+    color: #e91e63;
+    padding: 30px;
+    border-radius: 20px;
+    margin-top: 25px;
+    box-shadow: 0 5px 25px #74234c;
+    animation: appear 1s ease;
+}
+
+#message h2 {
+    margin-bottom: 15px;
+}
+
+#message p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+button, .back {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #e91e63;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover, .back:hover {
+    background: #ffe0eb;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: float 6s linear forwards;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.cursor-heart,
+.click-sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99998;
+}
+
+.cursor-heart {
+    font-size: 20px;
+    animation: heartDisappear 1s ease-out forwards;
+}
+
+@keyframes heartDisappear {
+    to {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.3);
+    }
+}
+
+.click-sparkle {
+    font-size: 22px;
+    animation: sparkleEffect 0.8s ease-out forwards;
+}
+
+@keyframes sparkleEffect {
+    to {
+        opacity: 0;
+        transform: translateY(-40px) scale(1.5);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎁 One Last Surprise For You ❤️</h1>
+
+    <p>There is something special waiting inside this gift!</p>
+
+    <div class="gift" onclick="openGift()">🎁</div>
+
+    <p>Tap the gift to open it 💝</p>
+
+    <div id="message">
+        <h2>❤️ You Are Special ❤️</h2>
+
+        <p>
+            You are a beautiful part of my life.
+            Your smile makes everything brighter.
+            <br>
+            I wish you endless happiness, success,
+            love and unforgettable memories.
+            <br>
+            No gift can express how special you are.
+            <br>
+            Always keep smiling! ❤️
+            <br>
+            With lots of love 💕
+        </p>
+    </div>
+
+    <a href="home.html" class="back">⬅ Back to Home</a>
+
+</div>
+
+<script>
+function openGift() {
+    document.getElementById("message").style.display = "block";
+    document.querySelector(".gift").innerHTML = "🎉";
+    document.querySelector(".gift").style.pointerEvents = "none";
+
+    for (let i = 0; i < 30; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+}
+
+// Hearts Following Mouse Cursor
+
+document.addEventListener("mousemove", function(event) {
+    if (Math.random() > 0.3) return;
+
+    let heart = document.createElement("div");
+    heart.className = "cursor-heart";
+    heart.innerHTML = "💗";
+    heart.style.left = event.clientX + "px";
+    heart.style.top = event.clientY + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1000);
+});
+
+// Sparkles on Click
+
+document.addEventListener("click", function(event) {
+    let sparkle = document.createElement("div");
+    sparkle.className = "click-sparkle";
+    sparkle.innerHTML = "✨";
+    sparkle.style.left = event.clientX + "px";
+    sparkle.style.top = event.clientY + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 800);
+});
+
+
+</script>
+
+</body>
+</html>
